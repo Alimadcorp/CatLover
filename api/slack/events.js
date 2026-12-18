@@ -44,6 +44,12 @@ function isGoMessage (text) {
 // writing the join channel event behaviour
 app.event('member_joined_channel', async ({ event, client, context, say }) => {
   if (event.channel === HOME) {
+    try { client.reactions.add({
+      channel: event.channel,
+      timestamp: event.ts,
+      name: 'cat-chips'
+    }) } catch (e) { console.error(e) }
+    
     const n = [
       "hope your day so far is going awesome :cat-chips:", 
       "hope you enjoy yourh time here <3", 
