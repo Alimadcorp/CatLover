@@ -49,7 +49,7 @@ app.event('member_joined_channel', async ({ event, client, context, say }) => {
       timestamp: event.ts,
       name: 'cat-chips'
     }) } catch (e) { console.error(e) }
-    
+
     const n = [
       "hope your day so far is going awesome :cat-chips:", 
       "hope you enjoy yourh time here <3", 
@@ -59,6 +59,11 @@ app.event('member_joined_channel', async ({ event, client, context, say }) => {
     await say(`welcome, <@${event.user}> to the channel!\n${n[Math.round(Math.random() * n.length)]}`);
   }
 })
+
+app.command("/chips", async ({ command, ack, say }) => {
+  await ack();
+  await say(":cat-chips:");
+});
 
 app.event('app_mention', async ({ event, client, context }) => {
   if (context.retryNum) return
