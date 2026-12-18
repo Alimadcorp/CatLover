@@ -1,6 +1,6 @@
 const { App, ExpressReceiver } = require('@slack/bolt')
 
-const HOME = process.env.CHANNEL_ID
+const HOME = process.env.CHANNEL_ID.split(",");
 const receiver = new ExpressReceiver({
   signingSecret: process.env.SLACK_SIGNING_SECRET,
   processBeforeResponse: true,
@@ -43,13 +43,15 @@ function isGoMessage (text) {
 
 // writing the join channel event behaviour
 app.event('member_joined_channel', async ({ event, client, context, say }) => {
-  if (event.channel === HOME) {
+  if (HOME.includes(event.channel)) {
+    // extra feature 1
     try { client.reactions.add({
       channel: event.channel,
       timestamp: event.ts,
       name: 'cat-chips'
     }) } catch (e) { console.error(e) }
 
+    // tutorial feature
     const n = [
       "hope your day so far is going awesome :cat-chips:", 
       "hope you enjoy yourh time here <3", 
@@ -60,11 +62,13 @@ app.event('member_joined_channel', async ({ event, client, context, say }) => {
   }
 })
 
+// extra feature 2
 app.command("/chips", async ({ command, ack, say }) => {
   await ack();
   await say(":cat-chips:");
 });
 
+// old ahh feature
 app.event('app_mention', async ({ event, client, context }) => {
   if (context.retryNum) return
 
