@@ -1,7 +1,7 @@
 {
   "display_information": {
     "name": "Cat Lover",
-    "description": "Runs :cat-chips: thread competitions.",
+    "description": "My personal bot :3",
     "background_color": "#1e1e2e"
   },
   "features": {
@@ -16,7 +16,8 @@
         "app_mentions:read",
         "channels:history",
         "groups:history",
-        "chat:write"
+        "chat:write",
+        "channels:read"
       ]
     }
   },
@@ -24,7 +25,8 @@
     "event_subscriptions": {
       "request_url": "https://YOUR_DEPLOYMENT_URL.com/api/slack/events",
       "bot_events": [
-        "app_mention"
+        "app_mention",
+        "member_joined_channel"
       ]
     },
     "interactivity": {

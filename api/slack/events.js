@@ -1,5 +1,6 @@
 const { App, ExpressReceiver } = require('@slack/bolt')
 
+const HOME = process.env.CHANNEL_ID
 const receiver = new ExpressReceiver({
   signingSecret: process.env.SLACK_SIGNING_SECRET,
   processBeforeResponse: true,
@@ -40,6 +41,19 @@ function isGoMessage (text) {
   return /^go!*$/i.test(cleaned)
 }
 
+// writing the join channel event behaviour
+app.event('member_joined_channel', async ({ event, client, context, say }) => {
+  if (event.channel === HOME) {
+    const n = [
+      "hope your day so far is going awesome :cat-chips:", 
+      "hope you enjoy yourh time here <3", 
+      "hope youre doing well :hehheh:",
+      "feel free to add your two cents to the conversation :cat-chips:"
+    ];
+    await say(`welcome, <@${event.user}> to the channel!\n${n[Math.round(Math.random() * n.length)]}`);
+  }
+})
+
 app.event('app_mention', async ({ event, client, context }) => {
   if (context.retryNum) return
 
@@ -48,7 +62,7 @@ app.event('app_mention', async ({ event, client, context }) => {
   if (!thread_ts) {
     await client.chat.postMessage({
       channel,
-      text: 'Ping me inside a thread to tally a `:cat-chips:` match!'
+      text: ':cat-chips:'
     })
     return
   }
@@ -123,7 +137,7 @@ app.event('app_mention', async ({ event, client, context }) => {
 
   const lines = board.map(([u, count], idx) => {
     const badge = dq.has(u) ? ' _(DQ)_' : ''
-    return `${idx + 1}. <@${u}> — *${count}* :cat-chips:${badge}`
+    return `${idx + 1}. <@${u}> -- *${count}* :cat-chips:`
   })
 
   const out = [
